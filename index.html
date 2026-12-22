@@ -7,7 +7,7 @@
 <meta name="description" content="Book DAIMA EVENT GARDENS in Maili Nane, Isiolo for weddings, conferences, birthdays and photoshoots.">
 <meta name="keywords" content="DAIMA Event Gardens, event gardens Isiolo, wedding venue Isiolo, event venue Maili Nane">
 <meta name="robots" content="index,follow">
- <!-- 2. AEO CODE WEKA HAPA CHINI YA SEO -->
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +60,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
- #faq details{
+#faq details{
   background:#fff;
   border:1px solid #d9ead3;
   border-radius:12px;
@@ -132,6 +132,9 @@ footer a{color:white;text-decoration:none}
  z-index:2000;overflow-y:auto;
 }
 .admin-overlay.active{display:block}
+.admin-overlay, .admin-overlay *{pointer-events:auto}
+.admin-trigger{cursor:pointer;position:relative;z-index:2100}
+.admin-overlay{pointer-events:auto}
 .admin-login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px}
 .login-card{width:100%;max-width:430px;background:white;padding:35px;border-radius:20px;box-shadow:0 10px 40px #0002}
 .admin-topbar{
@@ -164,12 +167,11 @@ footer .social a:hover{color:#a8f5b1}
 
 <body>
 
-<!-- MAIN WEBSITE -->
 <div id="website">
 
 <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
 <div class="container">
-<a class="navbar-brand" href="#home">🌿 DAIMA EVENT GARDENS</a>
+<a class="navbar-brand" href="#home" id="siteBrand">🌿 DAIMA EVENT GARDENS</a>
 <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
 <span class="navbar-toggler-icon"></span>
 </button>
@@ -184,13 +186,13 @@ footer .social a:hover{color:#a8f5b1}
 <li class="nav-item"><a class="nav-link" href="#booking">Booking</a></li>
 <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
 <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-<li class="nav-item"><button class="nav-link admin-trigger" onclick="openAdmin()"> <i class="fas fa-lock"></i> Admin Login</button></li>
+<li class="nav-item"><button type="button" id="adminOpenButton" class="nav-link admin-trigger"><i class="fas fa-lock"></i> Admin Login</button></li>
+<li class="nav-item"><button type="button" id="teamOpenButton" class="nav-link admin-trigger"><i class="fas fa-users"></i> Team Login</button></li>
 </ul>
 </div>
 </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero" id="home">
 <div class="container">
 <div class="col-lg-8">
@@ -202,7 +204,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- FEATURES -->
 <section class="section">
 <div class="container">
 <div class="row g-4">
@@ -214,7 +215,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- ABOUT -->
 <section class="section bg-light" id="about">
 <div class="container">
 <div class="row align-items-center g-5">
@@ -238,7 +238,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- SERVICES -->
 <section class="section" id="services">
 <div class="container">
 <h2 class="section-title">Our Services</h2>
@@ -247,13 +246,8 @@ footer .social a:hover{color:#a8f5b1}
 <div class="col-md-3"><div class="service-card text-center"><i class="fas fa-ring"></i><h5>Weddings</h5><p>Beautiful wedding celebrations.</p></div></div>
 <div class="col-md-3"><div class="service-card text-center"><i class="fas fa-camera"></i><h5>Photoshoots</h5><p>Memorable photography locations.</p></div></div>
 <div class="col-md-3"><div class="service-card text-center"><i class="fas fa-users"></i><h5>Conferences</h5><p>Meetings and corporate gatherings.</p></div></div>
-<div class="col-md-3"><div class="service-card text-center"><i class="fas fa-birthday-cake"></i><h5>Birthday Parties</h5><p>Celebrate life's special moments.</p></div></div>
-</div>
-</div>
-</section>
-
-<!-- FACILITY PRICE LIST -->
-<section class="section bg-light" id="prices">
+<div class="col-md-3"><div class="service-card text-center"><i class="fas fa-birthday-cake"></i><h5>Birthday Parties</h5><p>Celebrate life's special moments.</p></div></div></div></div>
+</section><section class="section bg-light" id="prices">
 <div class="container">
 <h2 class="section-title">Our Facilities & Sample Prices</h2>
 <p class="subtitle">Transparent sample pricing to help you plan your event.</p>
@@ -273,7 +267,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- PAYMENT METHODS -->
 <section class="section bg-light" id="payment-methods">
 <div class="container">
 <h2 class="section-title">Payment Methods</h2>
@@ -287,7 +280,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- GALLERY -->
 <section class="section" id="gallery">
 <div class="container">
 <h2 class="section-title">Our Gallery</h2>
@@ -303,7 +295,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- BOOKING -->
 <section class="section booking-area" id="booking">
 <div class="container">
 <h2 class="section-title">Book Your Event</h2>
@@ -334,6 +325,7 @@ footer .social a:hover{color:#a8f5b1}
 <div class="col-md-6"><label>Payment Method</label><select id="customerPayment" class="form-select" required><option>Cash on Site</option><option>M-Pesa</option><option>Till Number</option><option>Paybill</option></select></div>
 <div class="col-md-6"><label>Payment Reference</label><input id="customerReference" class="form-control" placeholder="Optional transaction code"></div>
 <div class="col-12"><label>Additional Information</label><textarea id="customerMessage" class="form-control" rows="3"></textarea></div>
+<div class="col-12"><label class="d-flex align-items-start gap-2"><input type="checkbox" id="agreeTerms" required style="margin-top:5px;"> <span>Agree to terms and conditions</span></label></div>
 <div class="col-12"><button class="btn-main w-100">Submit Booking Request</button></div>
 </form>
 <p id="bookingFeedback" class="mt-3"></p>
@@ -342,7 +334,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- REVIEWS -->
 <section class="section" id="reviews">
 <div class="container">
 <h2 class="section-title">Client Reviews</h2>
@@ -371,7 +362,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- CONTACT -->
 <section class="section bg-light" id="contact">
 <div class="container">
 <h2 class="section-title">Contact Us</h2>
@@ -379,11 +369,8 @@ footer .social a:hover{color:#a8f5b1}
 <div class="row g-4">
 <div class="col-md-4"><div class="contact-card text-center"><i class="fas fa-phone"></i><h5>Call Us</h5><a href="tel:+254792485344">+254 792 485 344</a></div></div>
 <div class="col-md-4"><div class="contact-card text-center"><i class="fas fa-envelope"></i><h5>Email Us</h5><a href="mailto:info@daimagardens.com">info@daimagardens.com</a></div></div>
-<div class="col-md-4"><div class="contact-card text-center"><i class="fab fa-whatsapp"></i><h5>WhatsApp</h5><a href="https://wa.me/254792485344">Chat With Us</a></div></div>
-</div>
-</div>
-</section>
- <!-- FAQ YA WATU - AEO - STYLED -->
+<div class="col-md-4"><div class="contact-card text-center"><i class="fab fa-whatsapp"></i><h5>WhatsApp</h5><a href="https://wa.me/254792485344">Chat With Us</a></div></div></div>
+</div></section><!-- FAQ YA WATU - AEO - STYLED -->
 <section id="faq" style="max-width:900px;margin:50px auto;padding:30px 20px;background:#f8fdf6;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,0.06);">
   <h2 style="text-align:center;font-size:28px;color:#1a4d2e;margin-bottom:5px;">Frequently Asked Questions</h2>
   <p style="text-align:center;color:#666;margin-bottom:25px;font-size:15px;">Karibu DAIMA Gardens — Maili Nane, Isiolo</p>
@@ -407,6 +394,7 @@ footer .social a:hover{color:#a8f5b1}
     <summary style="font-weight:700;color:#1a4d2e;font-size:17px;list-style:none;">🎉 What events can I hold at DAIMA Gardens?</summary>
     <p style="margin:10px 0 0;color:#444;line-height:1.6;">Weddings, birthdays, graduations, photoshoots, meetings, church events and picnics.</p>
   </details>
+
 <!-- FOOTER -->
 <footer style="width:100vw;margin-left:calc(-50vw + 50%);margin-top:40px;margin-bottom:0;padding:40px 20px;box-sizing:border-box;">
 <div class="container">
@@ -416,7 +404,18 @@ footer .social a:hover{color:#a8f5b1}
 <p>Beautiful moments become lifetime memories.</p>
 <p><i class="fas fa-map-marker-alt"></i> Maili Nane, Isiolo, Kenya</p>
 </div>
-<div class="col-md-6">
+<div class="col-md-3">
+<h5>Quick Links</h5>
+<ul class="list-unstyled">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#booking">Booking</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="mt-3"><h6>Terms and Conditions</h6><ol id="publicTermsList" class="ps-3"></ol></div>
+</div>
+<div class="col-md-3">
 <h5>Follow Us</h5>
 <div class="social">
 <a href="https://www.facebook.com/YOUR_PAGE" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
@@ -432,7 +431,6 @@ footer .social a:hover{color:#a8f5b1}
 
 <a href="https://wa.me/254792485344" class="whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
 </div>
-
 <!-- INDEPENDENT FULL-SCREEN ADMIN PANEL -->
 <div id="adminOverlay" class="admin-overlay">
 
@@ -440,15 +438,25 @@ footer .social a:hover{color:#a8f5b1}
 <div id="adminLoginScreen" class="admin-login-screen">
 <div class="login-card">
 <div class="text-center mb-4">
-<h2 style="color:#6419a8">DAIMA ADMIN</h2>
+<h2 style="color:#6419a8" id="loginTitle">DAIMA ADMIN</h2>
 <p class="text-muted">Event Management Dashboard</p>
 <i class="fas fa-user-shield fa-3x" style="color:#6419a8"></i>
 </div>
 <form id="adminLoginForm">
 <label>Username</label>
-<input type="text" id="adminUsername" class="form-control mb-3" placeholder="Enter username" required>
+<div class="input-group mb-3">
+<input type="text" id="adminUsername" class="form-control" placeholder="Enter username" required>
+<button class="btn btn-outline-secondary" type="button" onclick="toggleLoginField('adminUsername',this)" aria-label="Show or hide username"><i class="fas fa-eye"></i></button>
+</div>
 <label>Password</label>
-<input type="password" id="adminPassword" class="form-control mb-3" placeholder="Enter password" required>
+<div class="input-group mb-2">
+<input type="password" id="adminPassword" class="form-control" placeholder="Enter password" required>
+<button class="btn btn-outline-secondary" type="button" onclick="toggleLoginField('adminPassword',this)" aria-label="Show or hide password"><i class="fas fa-eye"></i></button>
+</div>
+<div class="d-flex justify-content-between align-items-center mb-3">
+<label class="small"><input type="checkbox" id="rememberLogin"> Remember me</label>
+<button type="button" class="btn btn-link btn-sm p-0" onclick="forgotPassword()">Forgot password?</button>
+</div>
 <button type="submit" class="btn-main w-100">Login to Dashboard</button>
 </form>
 <p id="adminLoginFeedback" class="text-danger text-center mt-3"></p>
@@ -481,14 +489,15 @@ footer .social a:hover{color:#a8f5b1}
 <button onclick="adminPage('reviewsAdmin',this)"><i class="fas fa-star me-2"></i>Reviews</button>
 <button onclick="adminPage('galleryAdmin',this)"><i class="fas fa-images me-2"></i>Gallery Photos</button>
 <button onclick="adminPage('paymentsAdmin',this)"><i class="fas fa-money-bill-wave me-2"></i>Payment Methods</button>
+<button onclick="adminPage('termsAdmin',this)"><i class="fas fa-file-contract me-2"></i>Terms & Conditions</button>
 <button onclick="adminPage('settings',this)"><i class="fas fa-cog me-2"></i>Settings</button>
 </aside>
 
 <main class="col-lg-10 admin-main">
 <h3 id="adminHeading" class="mb-4">Dashboard Overview</h3>
 
-<!-- OVERVIEW -->
 <section class="admin-screen active" id="overview">
+<div id="adminOverviewData">
 <div class="row g-3">
 <div class="col-md-3"><div class="stat">Total Bookings<h3 id="totalBookings">0</h3></div></div>
 <div class="col-md-3"><div class="stat">Confirmed Deposits<h3 id="totalRevenue">KES 0</h3></div></div>
@@ -499,23 +508,25 @@ footer .social a:hover{color:#a8f5b1}
 <h5>Recent Bookings</h5>
 <div id="recentBookings"></div>
 </div>
+</div>
+<div id="teamWelcome" style="display:none">Welcome to the DAIMA team workspace. Use the sections enabled for your account.</div>
 </section>
 
-<!-- BOOKINGS -->
 <section class="admin-screen" id="bookings">
 <div class="admin-card">
 <h5>Customer Bookings</h5>
 <p class="text-muted">Confirm bookings and send customers a message using WhatsApp or email.</p>
 <div class="admin-table-wrap">
 <table class="table table-striped">
-<thead><tr><th>Customer</th><th>Phone</th><th>Email</th><th>Date</th><th>Event</th><th>Area</th><th>Deposit</th><th>Status</th><th>Actions</th></tr></thead>
+<thead>
+<tr><th>Customer</th><th>Phone</th><th>Email</th><th>Date</th><th>Event</th><th>Area</th><th>Deposit</th><th>Status</th><th>Actions</th></tr>
+</thead>
 <tbody id="bookingRows"></tbody>
 </table>
 </div>
 </div>
 </section>
 
-<!-- BLOCKED DATES -->
 <section class="admin-screen" id="blocked">
 <div class="admin-card">
 <h5>Block Event Date</h5>
@@ -529,7 +540,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- FINANCE -->
 <section class="admin-screen" id="finance">
 <div class="admin-card">
 <h5>Record Expenses</h5>
@@ -550,7 +560,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- INVENTORY -->
 <section class="admin-screen" id="inventory">
 <div class="admin-card">
 <h5>Staff Records</h5>
@@ -574,7 +583,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- REVIEWS -->
 <section class="admin-screen" id="reviewsAdmin">
 <div class="admin-card">
 <h5>Customer Reviews and Replies</h5>
@@ -582,7 +590,6 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
-<!-- GALLERY MANAGEMENT -->
 <section class="admin-screen" id="galleryAdmin">
 <div class="admin-card">
 <h5>Manage Website Gallery</h5>
@@ -594,11 +601,17 @@ footer .social a:hover{color:#a8f5b1}
 <div class="col-md-4"><button class="btn-main w-100">Add Gallery Photo</button></div>
 </form>
 <p id="galleryFeedback" class="mt-2"></p>
-<hr><div class="row g-3" id="adminGalleryList"></div>
+<div class="mt-3" id="teamLogoTools" style="display:none">
+<h6>Garden Logo</h6>
+<input type="file" id="teamLogoUpload" accept="image/*" class="form-control mb-2">
+<button type="button" class="btn btn-blue" onclick="uploadTeamLogo()">Upload / Change Logo</button>
+<button type="button" class="btn btn-outline-danger" onclick="removeLogo()">Remove Logo</button>
+</div>
+<hr>
+<div class="row g-3" id="adminGalleryList"></div>
 </div>
 </section>
 
-<!-- PAYMENT MANAGEMENT -->
 <section class="admin-screen" id="paymentsAdmin">
 <div class="admin-card">
 <h5>Manage Website Payment Methods</h5>
@@ -606,13 +619,25 @@ footer .social a:hover{color:#a8f5b1}
 <form id="paymentMethodForm" class="row g-2">
 <div class="col-md-4"><input id="paymentMethodName" class="form-control" placeholder="Method e.g. M-Pesa" required></div>
 <div class="col-md-6"><input id="paymentMethodDetails" class="form-control" placeholder="Till / Paybill number or instructions" required></div>
-<div class="col-md-2"><button class="btn-main w-100">Add</button></div>
+<div class="col-md-2"><button class="btn-main w-100">Add Method</button></div>
 </form>
-<hr><div id="adminPaymentMethods"></div>
+<hr>
+<div id="adminPaymentMethods"></div>
 </div>
 </section>
 
-<!-- SETTINGS -->
+<section class="admin-screen" id="termsAdmin">
+<div class="admin-card">
+<h5>Manage Terms and Conditions</h5>
+<form id="termForm" class="row g-2">
+<div class="col-md-9"><input id="termText" class="form-control" placeholder="Enter a term or condition" required></div>
+<div class="col-md-3"><button class="btn-main w-100">Add Term</button></div>
+</form>
+<hr>
+<div id="adminTermsList"></div>
+</div>
+</section>
+
 <section class="admin-screen" id="settings">
 <div class="admin-card">
 <h5>Administrator Settings</h5>
@@ -621,9 +646,43 @@ footer .social a:hover{color:#a8f5b1}
 <label>New Username</label>
 <input id="newUsername" class="form-control mb-3" placeholder="New username" required>
 <label>New Password</label>
-<input id="newPassword" type="password" class="form-control mb-3" placeholder="New password" required>
+<div class="input-group mb-3">
+<input id="newPassword" type="password" class="form-control" placeholder="New password" required>
+<button class="btn btn-outline-secondary" type="button" onclick="toggleLoginField('newPassword',this)"><i class="fas fa-eye"></i></button>
+</div>
 <button class="btn-main">Update Login Details</button>
 </form>
+<hr>
+<h6>Forgot Password Recovery</h6>
+<form id="recoveryForm">
+<label>Recovery question</label>
+<input id="recoveryQuestion" class="form-control mb-2" placeholder="e.g. What is the garden's town?" required>
+<label>Recovery answer</label>
+<input id="recoveryAnswer" class="form-control mb-2" placeholder="Set a recovery answer" required>
+<button class="btn btn-blue">Save Recovery Settings</button>
+</form>
+<hr>
+<h6>Garden Logo</h6>
+<p class="small text-muted">Upload a logo image. You can replace it whenever needed.</p>
+<input type="file" id="logoUpload" accept="image/*" class="form-control mb-2">
+<button type="button" class="btn btn-blue" onclick="uploadLogo()">Upload / Change Logo</button>
+<button type="button" class="btn btn-outline-danger" onclick="removeLogo()">Remove Logo</button>
+<p id="logoFeedback" class="small mt-2"></p>
+<hr>
+<h6>Management Team</h6>
+<p class="small text-muted">Create team accounts and choose exactly what each member can access.</p>
+<form id="teamForm" class="row g-2">
+<input type="hidden" id="teamEditId">
+<div class="col-md-6"><input id="teamName" class="form-control" placeholder="Full name" required></div>
+<div class="col-md-6"><input id="teamUsername" class="form-control" placeholder="Username" required></div>
+<div class="col-md-6"><input id="teamPhone" class="form-control" placeholder="Phone number" required></div>
+<div class="col-md-6"><input id="teamPassword" type="password" class="form-control" placeholder="Password" required></div>
+<div class="col-12">
+<button class="btn-main" id="teamSaveButton">Add Team Member</button>
+<button type="button" class="btn btn-outline-secondary" onclick="resetTeamForm()">Clear</button>
+</div>
+</form>
+<div id="teamList" class="mt-3"></div>
 <p id="settingsFeedback" class="mt-3"></p>
 </div>
 </section>
@@ -646,6 +705,20 @@ const $ = id => document.getElementById(id);
 
 let demoUsername=localStorage.getItem("daima_username")||"DAIMA";
 let demoPassword=localStorage.getItem("daima_password")||"1234";
+let recoveryQuestion=localStorage.getItem("daima_recovery_question")||"";
+let recoveryAnswer=localStorage.getItem("daima_recovery_answer")||"";
+let teamMembers=JSON.parse(localStorage.getItem("daima_team_members")||"[]");
+let activeAccount={role:"admin",member:null};
+let savedLogo=localStorage.getItem("daima_logo")||"";
+
+const defaultTerms=[
+ "Booking fee balance must be cleared 3 days prior to the event/facility booked.",
+ "Cancellation must be done 10 days before the day's actual event.",
+ "Any damaged item or property during the event must be repaired or replaced by the organisers.",
+ "No items from outside unless the garden cannot provide.",
+ "Event preparation can start 2 days prior to the event's day and must end latest by 7 p.m. on the actual day."
+];
+let terms=JSON.parse(localStorage.getItem("daima_terms")||"null")||defaultTerms;
 
 let bookings=JSON.parse(localStorage.getItem("daima_bookings")||"[]");
 let blocked=JSON.parse(localStorage.getItem("daima_blocked")||"[]");
@@ -689,6 +762,8 @@ function saveAll(){
  localStorage.setItem("daima_reviews",JSON.stringify(reviews));
  localStorage.setItem("daima_gallery",JSON.stringify(gallery));
  localStorage.setItem("daima_payment_methods",JSON.stringify(paymentMethods));
+ localStorage.setItem("daima_terms",JSON.stringify(terms));
+ localStorage.setItem("daima_team_members",JSON.stringify(teamMembers));
 }
 
 $("year").textContent=new Date().getFullYear();
@@ -698,16 +773,38 @@ const localDate=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),Stri
 $("customerDate").min=localDate;
 $("blockDate").min=localDate;
 
-// OPEN ADMIN INDEPENDENT FULL SCREEN
-function openAdmin(){
+// OPEN ADMIN OR TEAM LOGIN
+function openAdmin(role="admin"){
+ activeAccount={role,member:null};
  $("adminOverlay").classList.add("active");
  document.body.classList.add("admin-open");
  $("adminLoginScreen").style.display="flex";
  $("adminArea").style.display="none";
+ $("loginTitle").textContent=role==="team"?"DAIMA TEAM LOGIN":"DAIMA ADMIN";
  $("adminLoginFeedback").textContent="";
  $("adminLoginForm").reset();
+ $("adminUsername").type="text";
+ $("adminPassword").type="password";
+ const remembered=localStorage.getItem("daima_remember_login");
+ if(remembered){
+  try{
+   const x=JSON.parse(remembered);
+   if(x.role===role){
+    $("adminUsername").value=x.username||"";
+    $("adminPassword").value=x.password||"";
+    $("rememberLogin").checked=true;
+   }
+  }catch(e){}
+ }
  window.scrollTo(0,0);
 }
+
+// Reliable navigation handlers for both login buttons.
+const adminButton=document.getElementById("adminOpenButton");
+const teamButton=document.getElementById("teamOpenButton");
+if(adminButton)adminButton.addEventListener("click",()=>openAdmin("admin"));
+if(teamButton)teamButton.addEventListener("click",()=>openAdmin("team"));
+function openTeamLogin(){openAdmin("team");}
 
 function closeAdmin(){
  $("adminOverlay").classList.remove("active");
@@ -720,28 +817,123 @@ function adminLogout(){
  $("adminLoginScreen").style.display="flex";
  $("adminLoginForm").reset();
  $("adminLoginFeedback").textContent="You have logged out.";
+ activeAccount={role:"admin",member:null};
 }
 
-// DEMO ADMIN LOGIN
+function toggleLoginField(id,button){
+ const field=$(id);
+ field.type=field.type==="password"?"text":"password";
+ const icon=button.querySelector("i");
+ if(icon)icon.className=field.type==="password"?"fas fa-eye":"fas fa-eye-slash";
+}function toggleLoginField(id,button){
+ const field=$(id);
+ field.type=field.type==="password"?"text":"password";
+ const icon=button.querySelector("i");
+ if(icon)icon.className=field.type==="password"?"fas fa-eye":"fas fa-eye-slash";
+}
+
+function forgotPassword(){
+ if(!recoveryQuestion||!recoveryAnswer){
+  alert("Password recovery has not been configured. Ask the administrator to set it in Admin Settings.");
+  return;
+ }
+ const username=prompt("Enter administrator username:");
+ if(username===null)return;
+ if(username.trim()!==demoUsername){
+  alert("Username not recognised.");
+  return;
+ }
+ alert("Recovery question: "+recoveryQuestion);
+ const answer=prompt("Enter your recovery answer:");
+ if(answer===null)return;
+ if(answer.trim().toLowerCase()===recoveryAnswer.trim().toLowerCase()){
+  alert("Your password is: "+demoPassword);
+ }else{
+  alert("Incorrect recovery answer.");
+ }
+}
+
+function renderSiteLogo(){
+ const brand=$("siteBrand");
+ if(!brand)return;
+ brand.innerHTML=savedLogo?
+ `<img src="${savedLogo}" alt="DAIMA Event Gardens logo" style="height:42px;max-width:150px;object-fit:contain;margin-right:8px;vertical-align:middle;"> DAIMA EVENT GARDENS`:
+ '🌿 DAIMA EVENT GARDENS';
+}
+
+function renderTerms(){
+ const list=$("publicTermsList");
+ if(list)list.innerHTML=terms.map(t=>`<li>${escapeHTML(t)}</li>`).join("");
+
+ const adminList=$("adminTermsList");
+ if(adminList)adminList.innerHTML=terms.map((t,i)=>`
+ <div class="border rounded p-2 mb-2">
+ ${i+1}. ${escapeHTML(t)}
+ <button class="btn btn-sm btn-primary float-end" onclick="editTerm(${i})">Edit</button>
+ <button class="btn btn-sm btn-danger float-end me-2" onclick="removeTerm(${i})">Remove</button>
+ </div>`).join("")||"No terms added.";
+}
+
+function isAdmin(){
+ return activeAccount.role==="admin";
+}
+
+function can(permission){
+ return isAdmin()||!!(activeAccount.member&&activeAccount.member.permissions&&activeAccount.member.permissions[permission]);
+}
+
 $("adminLoginForm").addEventListener("submit",e=>{
  e.preventDefault();
+
  const user=$("adminUsername").value.trim();
  const pass=$("adminPassword").value;
+ let matched=null;
 
- if(user===demoUsername&&pass===demoPassword){
+ if(activeAccount.role==="admin"&&user===demoUsername&&pass===demoPassword){
+  activeAccount={role:"admin",member:null};
+ }else if(activeAccount.role==="team"){
+  matched=teamMembers.find(m=>m.username===user&&m.password===pass&&m.enabled!==false);
+ }
+
+ if(matched)activeAccount={role:"team",member:matched};
+
+ if((activeAccount.role==="admin"&&user===demoUsername&&pass===demoPassword)||matched){
+  if($("rememberLogin").checked){
+   localStorage.setItem("daima_remember_login",JSON.stringify({
+    role:activeAccount.role,
+    username:user,
+    password:pass
+   }));
+  }else{
+   localStorage.removeItem("daima_remember_login");
+  }
+
   $("adminLoginFeedback").textContent="";
   $("adminLoginScreen").style.display="none";
   $("adminArea").style.display="block";
+  $("adminHeading").textContent=activeAccount.role==="admin"?"Dashboard Overview":"Team Workspace";
   renderAdmin();
  }else{
-  $("adminLoginFeedback").textContent="Incorrect username or password!";
+  $("adminLoginFeedback").textContent="Incorrect username or password, or account disabled.";
  }
 });
 
 // DASHBOARD NAVIGATION
 function adminPage(id,button){
+ const allowedForTeam=
+  (id==="overview")||
+  ((id==="bookings")&&(can("viewBookings")||can("replyBookings")))||
+  (id==="galleryAdmin"&&can("editGalleryLogo"))||
+  (id==="reviewsAdmin"&&can("replyReviews"));
+
+ if(!isAdmin()&&!allowedForTeam){
+  alert("You do not have permission to access this section.");
+  return;
+ }
+
  document.querySelectorAll(".admin-screen").forEach(s=>s.classList.remove("active"));
  $(id).classList.add("active");
+
  document.querySelectorAll(".admin-sidebar button").forEach(b=>b.classList.remove("selected"));
  if(button)button.classList.add("selected");
 
@@ -754,29 +946,80 @@ function adminPage(id,button){
   reviewsAdmin:"Customer Reviews",
   galleryAdmin:"Manage Gallery Photos",
   paymentsAdmin:"Manage Payment Methods",
-  settings:"Administrator Settings"
+  settings:"Administrator Settings",
+  termsAdmin:"Terms and Conditions"
  };
+
  $("adminHeading").textContent=names[id];
  renderAdmin();
 }
 
-// DISPLAY GALLERY AND PAYMENT METHODS FROM ADMIN-MANAGED DATA
+// DISPLAY GALLERY AND PAYMENT METHODS
 function renderGallery(){
- $("publicGallery").innerHTML=gallery.map(g=>`<div class="col-md-4"><img class="gallery-img" src="${escapeHTML(g.url)}" alt="${escapeHTML(g.caption)}"><p class="text-center mt-2">${escapeHTML(g.caption)}</p></div>`).join("");
- $("adminGalleryList").innerHTML=gallery.map(g=>`<div class="col-md-4"><div class="border rounded p-2 h-100"><img src="${escapeHTML(g.url)}" alt="${escapeHTML(g.caption)}" class="gallery-img"><p class="mt-2 mb-2">${escapeHTML(g.caption)}</p><button class="btn btn-sm btn-primary" onclick="editGalleryPhoto('${g.id}')">Edit</button> <button class="btn btn-sm btn-danger" onclick="removeGalleryPhoto('${g.id}')">Remove</button></div></div>`).join("");
+ if($("teamLogoTools")){
+  $("teamLogoTools").style.display=can("editGalleryLogo")?"block":"none";
+ }
+
+ $("publicGallery").innerHTML=gallery.map(g=>`
+ <div class="col-md-4">
+ <img class="gallery-img" src="${escapeHTML(g.url)}" alt="${escapeHTML(g.caption)}">
+ <p class="text-center mt-2">${escapeHTML(g.caption)}</p>
+ </div>`).join("");
+
+ $("adminGalleryList").innerHTML=gallery.map(g=>`
+ <div class="col-md-4">
+ <div class="border rounded p-2 h-100">
+ <img src="${escapeHTML(g.url)}" alt="${escapeHTML(g.caption)}" class="gallery-img">
+ <p class="mt-2 mb-2">${escapeHTML(g.caption)}</p>
+ <button class="btn btn-sm btn-primary" onclick="editGalleryPhoto('${g.id}')">Edit</button>
+ <button class="btn btn-sm btn-danger" onclick="removeGalleryPhoto('${g.id}')">Remove</button>
+ </div>
+ </div>`).join("");
 }
 
 function renderPaymentMethods(){
- $("publicPaymentMethods").innerHTML=paymentMethods.map(p=>`<div class="col-md-3 col-sm-6"><div class="price-card"><i class="fas fa-money-bill-wave fa-2x text-success mb-3"></i><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.details)}</p></div></div>`).join("");
- $("customerPayment").innerHTML=paymentMethods.map(p=>`<option value="${escapeHTML(p.name)}">${escapeHTML(p.name)}</option>`).join("");
- $("adminPaymentMethods").innerHTML=paymentMethods.map(p=>`<div class="border rounded p-3 mb-2"><strong>${escapeHTML(p.name)}</strong><p class="mb-2">${escapeHTML(p.details)}</p><button type="button" class="btn btn-sm btn-primary" onclick="editPaymentMethod('${p.id}')">Edit</button> <button type="button" class="btn btn-sm btn-danger" onclick="removePaymentMethod('${p.id}')">Remove</button></div>`).join("")||"No payment methods added.";
+ $("publicPaymentMethods").innerHTML=paymentMethods.map(p=>`
+ <div class="col-md-3 col-sm-6">
+ <div class="price-card">
+ <i class="fas fa-money-bill-wave fa-2x text-success mb-3"></i>
+ <h3>${escapeHTML(p.name)}</h3>
+ <p>${escapeHTML(p.details)}</p>
+ </div>
+ </div>`).join("");
+
+ $("customerPayment").innerHTML=paymentMethods.map(p=>`
+ <option value="${escapeHTML(p.name)}">${escapeHTML(p.name)}</option>
+ `).join("");
+
+ $("adminPaymentMethods").innerHTML=paymentMethods.map(p=>`
+ <div class="border rounded p-3 mb-2">
+ <strong>${escapeHTML(p.name)}</strong>
+ <p class="mb-2">${escapeHTML(p.details)}</p>
+ <button type="button" class="btn btn-sm btn-primary" onclick="editPaymentMethod('${p.id}')">Edit</button>
+ <button type="button" class="btn btn-sm btn-danger" onclick="removePaymentMethod('${p.id}')">Remove</button>
+ </div>`).join("")||"No payment methods added.";
 }
 
 function facilityBasePrice(){
- const prices={"Main Garden":15000,"Event Tent":8000,"Chairs":50,"Kitchen Facility":5000,"Conference Area":10000,"Photoshoot Area":3000,"Birthday Setup":12000,"Event Assistants":2000,"Complete Package":35000};
+ const prices={
+  "Main Garden":15000,
+  "Event Tent":8000,
+  "Chairs":50,
+  "Kitchen Facility":5000,
+  "Conference Area":10000,
+  "Photoshoot Area":3000,
+  "Birthday Setup":12000,
+  "Event Assistants":2000,
+  "Complete Package":35000
+ };
+
  const area=$("customerArea").value;
  let total=prices[area]||0;
- if(area==="Chairs")total*=Math.max(1,Number($("customerGuests").value||1));
+
+ if(area==="Chairs"){
+  total*=Math.max(1,Number($("customerGuests").value||1));
+ }
+
  return total;
 }
 
@@ -785,6 +1028,7 @@ function updateDeposit(){
 }
 
 $("customerArea").addEventListener("change",updateDeposit);
+
 $("customerGuests").addEventListener("input",()=>{
  if($("customerArea").value==="Chairs")updateDeposit();
 });
@@ -793,8 +1037,16 @@ $("customerGuests").addEventListener("input",()=>{
 $("bookingForm").addEventListener("submit",e=>{
  e.preventDefault();
 
+ if(!$("agreeTerms").checked){
+  alert("Please agree to the terms and conditions before booking.");
+  return;
+ }
+
  const date=$("customerDate").value;
- const unavailable=bookings.some(b=>b.date===date&&b.status!=="Cancelled")||blocked.some(b=>b.date===date);
+
+ const unavailable=
+  bookings.some(b=>b.date===date&&b.status!=="Cancelled")||
+  blocked.some(b=>b.date===date);
 
  if(unavailable){
   $("bookingFeedback").textContent="Sorry, this date is unavailable. Please choose another date.";
@@ -833,6 +1085,7 @@ $("bookingForm").addEventListener("submit",e=>{
 
  $("bookingForm").reset();
  $("customerDate").min=localDate;
+
  window.open("https://wa.me/254792485344?text="+whatsappText,"_blank");
 });
 
@@ -866,10 +1119,34 @@ function renderReviews(){
 
 // ADMIN DASHBOARD RENDERING
 function renderAdmin(){
+ document.querySelectorAll(".admin-sidebar button").forEach(btn=>{
+  const action=btn.getAttribute("onclick")||"";
+  let show=isAdmin();
+
+  if(!isAdmin()){
+   show=
+    ((action.includes("'bookings'")&&(can("viewBookings")||can("replyBookings")))||
+    (action.includes("'galleryAdmin'")&&can("editGalleryLogo"))||
+    (action.includes("'reviewsAdmin'")&&can("replyReviews")));
+  }
+
+  btn.style.display=show?"block":"none";
+ });
+
  const revenue=bookings.filter(b=>b.status==="Confirmed").reduce((s,b)=>s+b.deposit,0);
  const costs=expenses.reduce((s,x)=>s+x.amount,0);
 
- $("totalBookings").textContent=bookings.length;
+ if($("adminOverviewData"))$("adminOverviewData").style.display=isAdmin()?"block":"none";
+ if($("teamWelcome"))$("teamWelcome").style.display=isAdmin()?"none":"block";
+
+ if(!isAdmin()){
+  $("totalBookings").textContent="";
+  $("totalRevenue").textContent="";
+  $("totalExpenses").textContent="";
+  $("totalProfit").textContent="";
+ }
+
+ $("totalBookings").textContent=isAdmin()?bookings.length:"";
  $("totalRevenue").textContent=money(revenue);
  $("totalExpenses").textContent=money(costs);
  $("totalProfit").textContent=money(revenue-costs);
@@ -878,7 +1155,7 @@ function renderAdmin(){
  <p><b>${escapeHTML(b.name)}</b> - ${escapeHTML(b.event)} - ${escapeHTML(b.date)} - ${escapeHTML(b.status)}</p>
  `).join("")||"No bookings yet.";
 
- $("bookingRows").innerHTML=bookings.map(b=>`
+ $("bookingRows").innerHTML=(can("viewBookings")||can("replyBookings"))?bookings.map(b=>`
  <tr>
  <td>${escapeHTML(b.name)}</td>
  <td>${escapeHTML(b.phone)}</td>
@@ -890,18 +1167,19 @@ function renderAdmin(){
  <td><span class="badge ${b.status==="Confirmed"?"bg-success":b.status==="Cancelled"?"bg-danger":"bg-warning text-dark"}">${escapeHTML(b.status)}</span></td>
  <td>
  <div class="action-buttons">
+ ${isAdmin()?`
  <select class="form-select form-select-sm" style="width:115px" onchange="changeBookingStatus('${b.id}',this.value)">
  <option value="Pending" ${b.status==="Pending"?"selected":""}>Pending</option>
  <option value="Confirmed" ${b.status==="Confirmed"?"selected":""}>Confirmed</option>
  <option value="Cancelled" ${b.status==="Cancelled"?"selected":""}>Cancelled</option>
  </select>
- <button class="btn btn-sm btn-danger" onclick="deleteBooking('${b.id}')">Delete</button>
+ <button class="btn btn-sm btn-danger" onclick="deleteBooking('${b.id}')">Delete</button>`:""}
+ ${can("replyBookings")?`
  <button class="btn btn-sm btn-success" onclick="sendWhatsAppConfirmation('${b.id}')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
- <button class="btn btn-sm btn-primary" onclick="sendEmailConfirmation('${b.id}')"><i class="fas fa-envelope"></i> Email</button>
+ <button class="btn btn-sm btn-primary" onclick="sendEmailConfirmation('${b.id}')"><i class="fas fa-envelope"></i> Email</button>`:""}
  </div>
  </td>
- </tr>
- `).join("")||'<tr><td colspan="9">No bookings available.</td></tr>';
+ </tr>`).join("")||'<tr><td colspan="9">No bookings available.</td></tr>':"";
 
  $("blockedRows").innerHTML=blocked.map(b=>`
  <p>${escapeHTML(b.date)} - ${escapeHTML(b.reason)}
@@ -912,27 +1190,31 @@ function renderAdmin(){
  <div class="border rounded p-2 mb-2">
  <b>${escapeHTML(s.name)}</b> | ${escapeHTML(s.phone)} | ${escapeHTML(s.role)}
  <button class="btn btn-sm btn-danger float-end" onclick="deleteStaff('${s.id}')">Delete</button>
- </div>
- `).join("")||"No staff records.";
+ </div>`).join("")||"No staff records.";
 
  $("propertyList").innerHTML=properties.map(p=>`
  <div class="border rounded p-2 mb-2">
  <b>${escapeHTML(p.name)}</b> | Quantity: ${p.qty} | Value: ${money(p.value)}
  <button class="btn btn-sm btn-danger float-end" onclick="deleteProperty('${p.id}')">Delete</button>
- </div>
- `).join("")||"No property records.";
+ </div>`).join("")||"No property records.";
 
- $("adminReviewList").innerHTML=reviews.map(r=>`
+ $("adminReviewList").innerHTML=(isAdmin()||can("replyReviews"))?reviews.map(r=>`
  <div class="border rounded p-3 mb-3">
  <b>${escapeHTML(r.name)}</b> - ${"★".repeat(r.rating)}
  <p>${escapeHTML(r.text)}</p>
- <label>Admin Reply</label>
+ ${(isAdmin()||can("replyReviews"))?`
+ <label>Reply</label>
  <textarea class="form-control mb-2" id="reply-${r.id}">${escapeHTML(r.reply||"")}</textarea>
- <button class="btn-main" onclick="saveReply('${r.id}')">Save Reply</button>
- </div>
- `).join("")||"No reviews yet.";
+ <button class="btn-main" onclick="saveReply('${r.id}')">Save Reply</button>`:""}
+ </div>`).join("")||"No reviews yet.":"";
 
  $("displayUsername").textContent=demoUsername;
+
+ if($("recoveryQuestion"))$("recoveryQuestion").value=recoveryQuestion;
+ if($("recoveryAnswer"))$("recoveryAnswer").value=recoveryAnswer;
+
+ renderTerms();
+ renderTeam();
  renderGallery();
  renderPaymentMethods();
  makeMonthlyReport();
@@ -940,6 +1222,11 @@ function renderAdmin(){
 
 // SEND WHATSAPP BOOKING CONFIRMATION
 function sendWhatsAppConfirmation(id){
+ if(!isAdmin()&&!can("replyBookings")){
+  alert("You do not have permission to reply to bookings.");
+  return;
+ }
+
  const b=bookings.find(x=>x.id===id);
  if(!b)return;
 
@@ -961,10 +1248,16 @@ function sendWhatsAppConfirmation(id){
 
 // SEND EMAIL BOOKING CONFIRMATION
 function sendEmailConfirmation(id){
+ if(!isAdmin()&&!can("replyBookings")){
+  alert("You do not have permission to reply to bookings.");
+  return;
+ }
+
  const b=bookings.find(x=>x.id===id);
  if(!b)return;
 
  const subject="Booking Confirmation - DAIMA EVENT GARDENS";
+
  const body=
   "Dear "+b.name+",\n\n"+
   "Your booking at DAIMA EVENT GARDENS has been confirmed.\n\n"+
@@ -986,11 +1279,17 @@ function sendEmailConfirmation(id){
 
 // CHANGE BOOKING STATUS
 function changeBookingStatus(id,status){
+ if(!isAdmin()){
+  alert("Only the administrator can change booking status.");
+  return;
+ }
+
  const b=bookings.find(x=>x.id===id);
  if(!b)return;
 
  if(status!=="Cancelled"){
   const conflict=bookings.some(x=>x.id!==id&&x.date===b.date&&x.status!=="Cancelled");
+
   if(conflict||blocked.some(x=>x.date===b.date)){
    alert("This date is already booked or blocked.");
    renderAdmin();
@@ -1004,13 +1303,17 @@ function changeBookingStatus(id,status){
 }
 
 function deleteBooking(id){
+ if(!isAdmin()){
+  alert("Only the administrator can delete bookings.");
+  return;
+ }
+
  if(!confirm("Delete this booking?"))return;
+
  bookings=bookings.filter(b=>b.id!==id);
  saveAll();
  renderAdmin();
-}
-
-// BLOCK DATE
+}// BLOCK DATE
 $("blockForm").addEventListener("submit",e=>{
  e.preventDefault();
  const date=$("blockDate").value;
@@ -1123,6 +1426,11 @@ function deleteProperty(id){
 
 // REVIEW REPLIES
 function saveReply(id){
+ if(!isAdmin()&&!can("replyReviews")){
+  alert("You do not have permission to reply to reviews.");
+  return;
+ }
+
  const r=reviews.find(x=>x.id===id);
  if(!r)return;
 
@@ -1136,6 +1444,11 @@ function saveReply(id){
 // ADD / EDIT / REMOVE GALLERY PHOTOS
 $("galleryForm").addEventListener("submit",e=>{
  e.preventDefault();
+
+ if(!isAdmin()&&!can("editGalleryLogo")){
+  alert("You do not have permission to manage gallery photos.");
+  return;
+ }
 
  const caption=$("galleryCaption").value.trim();
  const url=$("galleryUrl").value.trim();
@@ -1184,6 +1497,11 @@ $("galleryForm").addEventListener("submit",e=>{
 });
 
 function editGalleryPhoto(id){
+ if(!isAdmin()&&!can("editGalleryLogo")){
+  alert("You do not have permission to edit gallery photos.");
+  return;
+ }
+
  const photo=gallery.find(x=>x.id===id);
  if(!photo)return;
 
@@ -1201,7 +1519,13 @@ function editGalleryPhoto(id){
 }
 
 function removeGalleryPhoto(id){
+ if(!isAdmin()&&!can("editGalleryLogo")){
+  alert("You do not have permission to remove gallery photos.");
+  return;
+ }
+
  if(!confirm("Remove this gallery photo from the website?"))return;
+
  gallery=gallery.filter(x=>x.id!==id);
  saveAll();
  renderGallery();
@@ -1232,7 +1556,9 @@ function editPaymentMethod(id){
  const details=prompt("Payment details or instructions:",method.details);
  if(details===null)return;
 
- if(!name.trim()||!details.trim())return alert("Both fields are required.");
+ if(!name.trim()||!details.trim()){
+  return alert("Both fields are required.");
+ }
 
  method.name=name.trim();
  method.details=details.trim();
@@ -1243,6 +1569,7 @@ function editPaymentMethod(id){
 
 function removePaymentMethod(id){
  if(!confirm("Remove this payment method?"))return;
+
  paymentMethods=paymentMethods.filter(x=>x.id!==id);
  saveAll();
  renderPaymentMethods();
@@ -1265,16 +1592,322 @@ $("credentialsForm").addEventListener("submit",e=>{
 
  localStorage.setItem("daima_username",demoUsername);
  localStorage.setItem("daima_password",demoPassword);
+ localStorage.removeItem("daima_remember_login");
 
  $("settingsFeedback").textContent="Login details updated successfully.";
  $("credentialsForm").reset();
  $("displayUsername").textContent=demoUsername;
 });
 
+// TERMS MANAGEMENT
+$("termForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ if(!isAdmin()){
+  alert("Only the administrator can manage terms.");
+  return;
+ }
+
+ const v=$("termText").value.trim();
+ if(!v)return;
+
+ terms.push(v);
+ saveAll();
+ $("termForm").reset();
+ renderTerms();
+});
+
+function editTerm(i){
+ if(!isAdmin()){
+  alert("Only the administrator can manage terms.");
+  return;
+ }
+
+ const v=prompt("Edit term or condition:",terms[i]);
+ if(v===null)return;
+ if(!v.trim())return alert("Term cannot be empty.");
+
+ terms[i]=v.trim();
+ saveAll();
+ renderTerms();
+}
+
+function removeTerm(i){
+ if(!isAdmin()){
+  alert("Only the administrator can manage terms.");
+  return;
+ }
+
+ if(!confirm("Remove this term or condition?"))return;
+
+ terms.splice(i,1);
+ saveAll();
+ renderTerms();
+}
+
+// RECOVERY SETTINGS
+$("recoveryForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ recoveryQuestion=$("recoveryQuestion").value.trim();
+ recoveryAnswer=$("recoveryAnswer").value.trim();
+
+ localStorage.setItem("daima_recovery_question",recoveryQuestion);
+ localStorage.setItem("daima_recovery_answer",recoveryAnswer);
+
+ $("settingsFeedback").textContent="Password recovery settings saved.";
+});
+
+// LOGO UPLOAD
+function uploadTeamLogo(){
+ if(!isAdmin()&&!can("editGalleryLogo")){
+  alert("You do not have permission to change the logo.");
+  return;
+ }
+
+ const f=$("teamLogoUpload").files[0];
+ if(!f)return alert("Choose a logo image first.");
+ if(!f.type.startsWith("image/"))return alert("Please select an image file.");
+ if(f.size>1500000)return alert("Choose a logo under 1.5 MB.");
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  savedLogo=reader.result;
+
+  try{
+   localStorage.setItem("daima_logo",savedLogo);
+   renderSiteLogo();
+   alert("Logo updated successfully.");
+  }catch(e){
+   alert("Browser storage is full. Use a smaller image.");
+  }
+ };
+
+ reader.readAsDataURL(f);
+}
+
+function uploadLogo(){
+ if(!isAdmin()){
+  alert("Only the administrator can change the logo here.");
+  return;
+ }
+
+ const f=$("logoUpload").files[0];
+ if(!f)return alert("Choose a logo image first.");
+ if(!f.type.startsWith("image/"))return alert("Please select an image file.");
+ if(f.size>1500000)return alert("Choose a logo under 1.5 MB for this browser demo.");
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  savedLogo=reader.result;
+
+  try{
+   localStorage.setItem("daima_logo",savedLogo);
+   renderSiteLogo();
+   $("logoFeedback").textContent="Logo uploaded successfully.";
+  }catch(e){
+   alert("Browser storage is full. Use a smaller logo image.");
+  }
+ };
+
+ reader.readAsDataURL(f);
+}
+
+function removeLogo(){
+ if(!isAdmin()&&!can("editGalleryLogo")){
+  alert("You do not have permission to remove the logo.");
+  return;
+ }
+
+ if(!confirm("Remove the current garden logo?"))return;
+
+ savedLogo="";
+ localStorage.removeItem("daima_logo");
+ renderSiteLogo();
+ $("logoFeedback").textContent="Logo removed.";
+}
+
+// MANAGEMENT TEAM
+function resetTeamForm(){
+ $("teamForm").reset();
+ $("teamEditId").value="";
+ $("teamSaveButton").textContent="Add Team Member";
+ $("teamPassword").required=true;
+}
+
+$("teamForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ if(!isAdmin()){
+  return alert("Only the administrator can manage team accounts.");
+ }
+
+ const id=$("teamEditId").value;
+
+ const data={
+  name:$("teamName").value.trim(),
+  username:$("teamUsername").value.trim(),
+  phone:$("teamPhone").value.trim(),
+  password:$("teamPassword").value,
+  enabled:true,
+  permissions:{
+   viewBookings:false,
+   replyBookings:false,
+   replyReviews:false,
+   editGalleryLogo:false
+  }
+ };
+
+ if(!data.password&&!id)return alert("Password is required.");
+
+ if(teamMembers.some(m=>m.username.toLowerCase()===data.username.toLowerCase()&&m.id!==id)){
+  return alert("That username is already in use.");
+ }
+
+ if(id){
+  const old=teamMembers.find(m=>m.id===id);
+  if(!old)return;
+
+  data.id=id;
+  data.enabled=old.enabled;
+  data.permissions=old.permissions;
+
+  if(!data.password)data.password=old.password;
+
+  teamMembers=teamMembers.map(m=>m.id===id?data:m);
+ }else{
+  data.id=Date.now().toString();
+  teamMembers.push(data);
+ }
+
+ saveAll();
+ resetTeamForm();
+ renderTeam();
+});
+
+function renderTeam(){
+ const box=$("teamList");
+ if(!box)return;
+
+ box.innerHTML=teamMembers.map(m=>`
+ <div class="border rounded p-3 mb-3">
+ <div class="d-flex justify-content-between flex-wrap">
+ <div>
+ <b>${escapeHTML(m.name)}</b> · ${escapeHTML(m.username)} · ${escapeHTML(m.phone)}
+ <div class="small text-muted">Password: ${escapeHTML(m.password)}</div>
+ <div class="small">${m.enabled===false?"Disabled":"Enabled"}</div>
+ </div>
+
+ <div>
+ <button class="btn btn-sm btn-primary" onclick="editTeam('${m.id}')">Edit</button>
+ <button class="btn btn-sm btn-danger" onclick="removeTeam('${m.id}')">Remove</button>
+ </div>
+ </div>
+
+ <hr>
+
+ <div class="row">
+ <div class="col-md-6">
+ <label>
+ <input type="checkbox" ${m.permissions?.editGalleryLogo?"checked":""} onchange="setTeamPermission('${m.id}','editGalleryLogo',this.checked)">
+ Edit gallery and logo
+ </label>
+ <br>
+ <label>
+ <input type="checkbox" ${m.permissions?.viewBookings?"checked":""} onchange="setTeamPermission('${m.id}','viewBookings',this.checked)">
+ View bookings
+ </label>
+ </div>
+
+ <div class="col-md-6">
+ <label>
+ <input type="checkbox" ${m.permissions?.replyBookings?"checked":""} onchange="setTeamPermission('${m.id}','replyBookings',this.checked)">
+ Reply to bookings (WhatsApp / email)
+ </label>
+ <br>
+ <label>
+ <input type="checkbox" ${m.permissions?.replyReviews?"checked":""} onchange="setTeamPermission('${m.id}','replyReviews',this.checked)">
+ Reply to reviews
+ </label>
+ </div>
+ </div>
+
+ <div class="mt-2">
+ <button class="btn btn-sm ${m.enabled===false?"btn-success":"btn-warning"}" onclick="toggleTeam('${m.id}')">
+ ${m.enabled===false?"Enable account":"Disable account"}
+ </button>
+ </div>
+ </div>
+ `).join("")||"No team members added.";
+}
+
+function editTeam(id){
+ if(!isAdmin()){
+  return alert("Only the administrator can manage team accounts.");
+ }
+
+ const m=teamMembers.find(x=>x.id===id);
+ if(!m)return;
+
+ $("teamEditId").value=id;
+ $("teamName").value=m.name;
+ $("teamUsername").value=m.username;
+ $("teamPhone").value=m.phone;
+ $("teamPassword").value=m.password;
+ $("teamSaveButton").textContent="Save Team Changes";
+ $("teamPassword").required=false;
+
+ window.scrollTo(0,$("teamForm").getBoundingClientRect().top+window.scrollY);
+}
+
+function removeTeam(id){
+ if(!isAdmin()){
+  return alert("Only the administrator can manage team accounts.");
+ }
+
+ if(!confirm("Remove this team member?"))return;
+
+ teamMembers=teamMembers.filter(m=>m.id!==id);
+ saveAll();
+ renderTeam();
+}
+
+function toggleTeam(id){
+ if(!isAdmin()){
+  return alert("Only the administrator can manage team accounts.");
+ }
+
+ const m=teamMembers.find(x=>x.id===id);
+ if(!m)return;
+
+ m.enabled=m.enabled===false;
+ saveAll();
+ renderTeam();
+}
+
+function setTeamPermission(id,key,value){
+ if(!isAdmin()){
+  return alert("Only the administrator can manage team permissions.");
+ }
+
+ const m=teamMembers.find(x=>x.id===id);
+ if(!m)return;
+
+ m.permissions=m.permissions||{};
+ m.permissions[key]=value;
+
+ saveAll();
+ renderTeam();
+}
+
 // INITIAL PAGE
 renderReviews();
 renderGallery();
 renderPaymentMethods();
+renderTerms();
+renderSiteLogo();
 updateDeposit();
 
 </script>
