@@ -1,5 +1,4 @@
 # DAIMA Gardens
-
 > DAIMA Gardens is a garden venue in Maili Nane, Isiolo, Kenya.
 > People can check available dates on the website, book a date, and the booking message goes to the admin. You can also ask questions on WhatsApp.
 > Location: Maili Nane, Isiolo, Kenya.
