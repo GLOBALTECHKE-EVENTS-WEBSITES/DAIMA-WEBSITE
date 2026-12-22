@@ -17,4 +17,4 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
-Sitemap: https://davidgichunge95.github.io/DAIMA-WEBSITE/sitemap.xml
+Sitemap: https://globaltechke-events-websites.github.io/DAIMA-WEBSITE/sitemap.xml
