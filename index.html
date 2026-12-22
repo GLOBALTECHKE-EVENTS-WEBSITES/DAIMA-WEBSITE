@@ -114,6 +114,7 @@ footer .social a:hover{color:#a8f5b1}
 <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
 <li class="nav-item"><a class="nav-link" href="#prices">Prices</a></li>
 <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+<li class="nav-item"><a class="nav-link" href="#payment-methods">Payments</a></li>
 <li class="nav-item"><a class="nav-link" href="#booking">Booking</a></li>
 <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
 <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
@@ -206,15 +207,32 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
+<!-- PAYMENT METHODS -->
+<section class="section bg-light" id="payment-methods">
+<div class="container">
+<h2 class="section-title">Payment Methods</h2>
+<p class="subtitle">Choose a convenient way to pay your 50% booking deposit.</p>
+<div class="row g-4" id="publicPaymentMethods">
+<div class="col-md-3"><div class="price-card"><i class="fas fa-mobile-alt fa-2x text-success mb-3"></i><h3>M-Pesa</h3><p>Contact our team for payment instructions.</p></div></div>
+<div class="col-md-3"><div class="price-card"><i class="fas fa-money-bill-wave fa-2x text-success mb-3"></i><h3>Till Number</h3><p>Contact our team for the official Till Number.</p></div></div>
+<div class="col-md-3"><div class="price-card"><i class="fas fa-receipt fa-2x text-success mb-3"></i><h3>Paybill</h3><p>Contact our team for Paybill details.</p></div></div>
+<div class="col-md-3"><div class="price-card"><i class="fas fa-cash-register fa-2x text-success mb-3"></i><h3>Cash on Site</h3><p>Pay at the garden office.</p></div></div>
+</div>
+</div>
+</section>
+
 <!-- GALLERY -->
 <section class="section" id="gallery">
 <div class="container">
 <h2 class="section-title">Our Gallery</h2>
 <p class="subtitle">Beautiful settings for memorable occasions.</p>
-<div class="row g-3">
-<div class="col-md-4"><img class="gallery-img" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=85" alt="Event garden"></div>
-<div class="col-md-4"><img class="gallery-img" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=85" alt="Wedding venue"></div>
-<div class="col-md-4"><img class="gallery-img" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=85" alt="Event table"></div>
+<div class="row g-3" id="publicGallery">
+<div class="col-md-4"><img class="gallery-img" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=90" alt="Event garden"></div>
+<div class="col-md-4"><img class="gallery-img" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=90" alt="Wedding venue"></div>
+<div class="col-md-4"><img class="gallery-img" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=90" alt="Event table"></div>
+<div class="col-md-4"><img class="gallery-img" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=90" alt="Outdoor wedding reception"></div>
+<div class="col-md-4"><img class="gallery-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=90" alt="Garden event setup"></div>
+<div class="col-md-4"><img class="gallery-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=90" alt="Event facilities"></div>
 </div>
 </div>
 </section>
@@ -246,8 +264,8 @@ footer .social a:hover{color:#a8f5b1}
 <option value="Other">Other</option>
 </select>
 </div>
-<div class="col-md-6"><label>Deposit Amount (KES)</label><input id="customerDeposit" type="number" min="0" class="form-control" required></div>
-<div class="col-md-6"><label>Payment Method</label><select id="customerPayment" class="form-select"><option>Cash on Site</option><option>M-Pesa</option><option>Till Number</option><option>Paybill</option></select></div>
+<div class="col-md-6"><label>Automatic 50% Deposit (KES)</label><input id="customerDeposit" type="number" min="0" class="form-control" readonly required><small class="text-muted">Automatically calculated as 50% of the selected facility price.</small></div>
+<div class="col-md-6"><label>Payment Method</label><select id="customerPayment" class="form-select" required><option>Cash on Site</option><option>M-Pesa</option><option>Till Number</option><option>Paybill</option></select></div>
 <div class="col-md-6"><label>Payment Reference</label><input id="customerReference" class="form-control" placeholder="Optional transaction code"></div>
 <div class="col-12"><label>Additional Information</label><textarea id="customerMessage" class="form-control" rows="3"></textarea></div>
 <div class="col-12"><button class="btn-main w-100">Submit Booking Request</button></div>
@@ -372,6 +390,8 @@ footer .social a:hover{color:#a8f5b1}
 <button onclick="adminPage('finance',this)"><i class="fas fa-coins me-2"></i>Financial Reports</button>
 <button onclick="adminPage('inventory',this)"><i class="fas fa-box me-2"></i>Inventory & Staff</button>
 <button onclick="adminPage('reviewsAdmin',this)"><i class="fas fa-star me-2"></i>Reviews</button>
+<button onclick="adminPage('galleryAdmin',this)"><i class="fas fa-images me-2"></i>Gallery Photos</button>
+<button onclick="adminPage('paymentsAdmin',this)"><i class="fas fa-money-bill-wave me-2"></i>Payment Methods</button>
 <button onclick="adminPage('settings',this)"><i class="fas fa-cog me-2"></i>Settings</button>
 </aside>
 
@@ -473,6 +493,36 @@ footer .social a:hover{color:#a8f5b1}
 </div>
 </section>
 
+<!-- GALLERY MANAGEMENT -->
+<section class="admin-screen" id="galleryAdmin">
+<div class="admin-card">
+<h5>Manage Website Gallery</h5>
+<p class="text-muted">Add a photo using an image URL or upload a photo from your device. You can edit or remove gallery photos.</p>
+<form id="galleryForm" class="row g-2">
+<div class="col-md-5"><input id="galleryCaption" class="form-control" placeholder="Photo caption" required></div>
+<div class="col-md-7"><input id="galleryUrl" type="url" class="form-control" placeholder="Image URL (optional if uploading)"></div>
+<div class="col-md-8"><input id="galleryFile" type="file" accept="image/*" class="form-control"></div>
+<div class="col-md-4"><button class="btn-main w-100">Add Gallery Photo</button></div>
+</form>
+<p id="galleryFeedback" class="mt-2"></p>
+<hr><div class="row g-3" id="adminGalleryList"></div>
+</div>
+</section>
+
+<!-- PAYMENT MANAGEMENT -->
+<section class="admin-screen" id="paymentsAdmin">
+<div class="admin-card">
+<h5>Manage Website Payment Methods</h5>
+<p class="text-muted">Add, edit or remove the payment options shown to customers.</p>
+<form id="paymentMethodForm" class="row g-2">
+<div class="col-md-4"><input id="paymentMethodName" class="form-control" placeholder="Method e.g. M-Pesa" required></div>
+<div class="col-md-6"><input id="paymentMethodDetails" class="form-control" placeholder="Till / Paybill number or instructions" required></div>
+<div class="col-md-2"><button class="btn-main w-100">Add</button></div>
+</form>
+<hr><div id="adminPaymentMethods"></div>
+</div>
+</section>
+
 <!-- SETTINGS -->
 <section class="admin-screen" id="settings">
 <div class="admin-card">
@@ -515,6 +565,24 @@ let staff=JSON.parse(localStorage.getItem("daima_staff")||"[]");
 let properties=JSON.parse(localStorage.getItem("daima_properties")||"[]");
 let reviews=JSON.parse(localStorage.getItem("daima_reviews")||"[]");
 
+const defaultGallery=[
+ {id:"g1",caption:"Elegant event garden",url:"https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=90"},
+ {id:"g2",caption:"Wedding venue",url:"https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=90"},
+ {id:"g3",caption:"Beautiful event table",url:"https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=90"},
+ {id:"g4",caption:"Outdoor wedding reception",url:"https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=90"},
+ {id:"g5",caption:"Garden event setup",url:"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=90"},
+ {id:"g6",caption:"Garden facilities",url:"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=90"}
+];
+
+let gallery=JSON.parse(localStorage.getItem("daima_gallery")||"null")||defaultGallery;
+
+let paymentMethods=JSON.parse(localStorage.getItem("daima_payment_methods")||"null")||[
+ {id:"pm1",name:"M-Pesa",details:"Contact our team for official M-Pesa payment instructions."},
+ {id:"pm2",name:"Till Number",details:"Contact our team for the official Till Number."},
+ {id:"pm3",name:"Paybill",details:"Contact our team for official Paybill details."},
+ {id:"pm4",name:"Cash on Site",details:"Pay at the DAIMA EVENT GARDENS office."}
+];
+
 const money=n=>"KES "+Number(n||0).toLocaleString("en-KE");
 
 function escapeHTML(value){
@@ -530,6 +598,8 @@ function saveAll(){
  localStorage.setItem("daima_staff",JSON.stringify(staff));
  localStorage.setItem("daima_properties",JSON.stringify(properties));
  localStorage.setItem("daima_reviews",JSON.stringify(reviews));
+ localStorage.setItem("daima_gallery",JSON.stringify(gallery));
+ localStorage.setItem("daima_payment_methods",JSON.stringify(paymentMethods));
 }
 
 $("year").textContent=new Date().getFullYear();
@@ -593,11 +663,42 @@ function adminPage(id,button){
   finance:"Financial Reports",
   inventory:"Garden Inventory and Staff",
   reviewsAdmin:"Customer Reviews",
+  galleryAdmin:"Manage Gallery Photos",
+  paymentsAdmin:"Manage Payment Methods",
   settings:"Administrator Settings"
  };
  $("adminHeading").textContent=names[id];
  renderAdmin();
 }
+
+// DISPLAY GALLERY AND PAYMENT METHODS FROM ADMIN-MANAGED DATA
+function renderGallery(){
+ $("publicGallery").innerHTML=gallery.map(g=>`<div class="col-md-4"><img class="gallery-img" src="${escapeHTML(g.url)}" alt="${escapeHTML(g.caption)}"><p class="text-center mt-2">${escapeHTML(g.caption)}</p></div>`).join("");
+ $("adminGalleryList").innerHTML=gallery.map(g=>`<div class="col-md-4"><div class="border rounded p-2 h-100"><img src="${escapeHTML(g.url)}" alt="${escapeHTML(g.caption)}" class="gallery-img"><p class="mt-2 mb-2">${escapeHTML(g.caption)}</p><button class="btn btn-sm btn-primary" onclick="editGalleryPhoto('${g.id}')">Edit</button> <button class="btn btn-sm btn-danger" onclick="removeGalleryPhoto('${g.id}')">Remove</button></div></div>`).join("");
+}
+
+function renderPaymentMethods(){
+ $("publicPaymentMethods").innerHTML=paymentMethods.map(p=>`<div class="col-md-3 col-sm-6"><div class="price-card"><i class="fas fa-money-bill-wave fa-2x text-success mb-3"></i><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.details)}</p></div></div>`).join("");
+ $("customerPayment").innerHTML=paymentMethods.map(p=>`<option value="${escapeHTML(p.name)}">${escapeHTML(p.name)}</option>`).join("");
+ $("adminPaymentMethods").innerHTML=paymentMethods.map(p=>`<div class="border rounded p-3 mb-2"><strong>${escapeHTML(p.name)}</strong><p class="mb-2">${escapeHTML(p.details)}</p><button type="button" class="btn btn-sm btn-primary" onclick="editPaymentMethod('${p.id}')">Edit</button> <button type="button" class="btn btn-sm btn-danger" onclick="removePaymentMethod('${p.id}')">Remove</button></div>`).join("")||"No payment methods added.";
+}
+
+function facilityBasePrice(){
+ const prices={"Main Garden":15000,"Event Tent":8000,"Chairs":50,"Kitchen Facility":5000,"Conference Area":10000,"Photoshoot Area":3000,"Birthday Setup":12000,"Event Assistants":2000,"Complete Package":35000};
+ const area=$("customerArea").value;
+ let total=prices[area]||0;
+ if(area==="Chairs")total*=Math.max(1,Number($("customerGuests").value||1));
+ return total;
+}
+
+function updateDeposit(){
+ $("customerDeposit").value=Math.round(facilityBasePrice()*0.5);
+}
+
+$("customerArea").addEventListener("change",updateDeposit);
+$("customerGuests").addEventListener("input",()=>{
+ if($("customerArea").value==="Chairs")updateDeposit();
+});
 
 // BOOKING FORM
 $("bookingForm").addEventListener("submit",e=>{
@@ -610,6 +711,8 @@ $("bookingForm").addEventListener("submit",e=>{
   $("bookingFeedback").textContent="Sorry, this date is unavailable. Please choose another date.";
   return;
  }
+
+ updateDeposit();
 
  const booking={
   id:Date.now().toString(),
@@ -631,6 +734,7 @@ $("bookingForm").addEventListener("submit",e=>{
  saveAll();
 
  $("bookingFeedback").textContent="Thank you! Your booking request has been received. We will contact you.";
+
  const whatsappText=
   "Hello DAIMA EVENT GARDENS, I have submitted a booking request.%0A"+
   "Name: "+encodeURIComponent(booking.name)+"%0A"+
@@ -646,6 +750,7 @@ $("bookingForm").addEventListener("submit",e=>{
 // CUSTOMER REVIEWS
 $("reviewForm").addEventListener("submit",e=>{
  e.preventDefault();
+
  reviews.unshift({
   id:Date.now().toString(),
   name:$("reviewCustomer").value.trim(),
@@ -653,6 +758,7 @@ $("reviewForm").addEventListener("submit",e=>{
   text:$("reviewText").value.trim(),
   reply:""
  });
+
  saveAll();
  $("reviewForm").reset();
  $("reviewFeedback").textContent="Thank you for your review!";
@@ -738,6 +844,8 @@ function renderAdmin(){
  `).join("")||"No reviews yet.";
 
  $("displayUsername").textContent=demoUsername;
+ renderGallery();
+ renderPaymentMethods();
  makeMonthlyReport();
 }
 
@@ -800,6 +908,7 @@ function changeBookingStatus(id,status){
    return;
   }
  }
+
  b.status=status;
  saveAll();
  renderAdmin();
@@ -838,12 +947,14 @@ function removeBlocked(id){
 // EXPENSES
 $("expenseForm").addEventListener("submit",e=>{
  e.preventDefault();
+
  expenses.push({
   id:Date.now().toString(),
   name:$("expenseName").value.trim(),
   amount:Number($("expenseAmount").value),
   date:$("expenseDate").value
  });
+
  saveAll();
  $("expenseForm").reset();
  renderAdmin();
@@ -878,12 +989,14 @@ function makeMonthlyReport(){
 // STAFF
 $("staffForm").addEventListener("submit",e=>{
  e.preventDefault();
+
  staff.push({
   id:Date.now().toString(),
   name:$("staffName").value.trim(),
   phone:$("staffPhone").value.trim(),
   role:$("staffRole").value.trim()
  });
+
  saveAll();
  $("staffForm").reset();
  renderAdmin();
@@ -899,12 +1012,14 @@ function deleteStaff(id){
 // INVENTORY
 $("propertyForm").addEventListener("submit",e=>{
  e.preventDefault();
+
  properties.push({
   id:Date.now().toString(),
   name:$("propertyName").value.trim(),
   qty:Number($("propertyQty").value),
   value:Number($("propertyValue").value)
  });
+
  saveAll();
  $("propertyForm").reset();
  renderAdmin();
@@ -921,11 +1036,127 @@ function deleteProperty(id){
 function saveReply(id){
  const r=reviews.find(x=>x.id===id);
  if(!r)return;
+
  r.reply=$("reply-"+id).value.trim();
  saveAll();
  renderAdmin();
  renderReviews();
  alert("Reply saved successfully.");
+}
+
+// ADD / EDIT / REMOVE GALLERY PHOTOS
+$("galleryForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ const caption=$("galleryCaption").value.trim();
+ const url=$("galleryUrl").value.trim();
+ const file=$("galleryFile").files[0];
+
+ if(!caption||(!url&&!file)){
+  $("galleryFeedback").textContent="Enter a caption and an image URL or upload a photo.";
+  return;
+ }
+
+ const addPhoto=photoUrl=>{
+  gallery.push({
+   id:Date.now().toString()+Math.random().toString(16).slice(2),
+   caption,
+   url:photoUrl
+  });
+
+  try{
+   saveAll();
+   $("galleryForm").reset();
+   $("galleryFeedback").textContent="Gallery photo added successfully.";
+   renderGallery();
+  }catch(err){
+   gallery.pop();
+   $("galleryFeedback").textContent="Browser storage is full. Use a smaller image.";
+  }
+ };
+
+ if(file){
+  if(!file.type.startsWith("image/")){
+   $("galleryFeedback").textContent="Please choose an image file.";
+   return;
+  }
+
+  if(file.size>1500000){
+   $("galleryFeedback").textContent="Choose an image under 1.5 MB for this browser demo.";
+   return;
+  }
+
+  const reader=new FileReader();
+  reader.onload=()=>addPhoto(reader.result);
+  reader.readAsDataURL(file);
+ }else{
+  addPhoto(url);
+ }
+});
+
+function editGalleryPhoto(id){
+ const photo=gallery.find(x=>x.id===id);
+ if(!photo)return;
+
+ const caption=prompt("Edit photo caption:",photo.caption);
+ if(caption===null)return;
+
+ const url=prompt("Edit image URL (leave unchanged if not changing):",photo.url);
+ if(url===null)return;
+
+ photo.caption=caption.trim()||photo.caption;
+ if(url.trim())photo.url=url.trim();
+
+ saveAll();
+ renderGallery();
+}
+
+function removeGalleryPhoto(id){
+ if(!confirm("Remove this gallery photo from the website?"))return;
+ gallery=gallery.filter(x=>x.id!==id);
+ saveAll();
+ renderGallery();
+}
+
+// ADD / EDIT / REMOVE PAYMENT METHODS
+$("paymentMethodForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ paymentMethods.push({
+  id:Date.now().toString()+Math.random().toString(16).slice(2),
+  name:$("paymentMethodName").value.trim(),
+  details:$("paymentMethodDetails").value.trim()
+ });
+
+ saveAll();
+ $("paymentMethodForm").reset();
+ renderPaymentMethods();
+});
+
+function editPaymentMethod(id){
+ const method=paymentMethods.find(x=>x.id===id);
+ if(!method)return;
+
+ const name=prompt("Payment method name:",method.name);
+ if(name===null)return;
+
+ const details=prompt("Payment details or instructions:",method.details);
+ if(details===null)return;
+
+ if(!name.trim()||!details.trim())return alert("Both fields are required.");
+
+ method.name=name.trim();
+ method.details=details.trim();
+
+ saveAll();
+ renderPaymentMethods();
+}
+
+function removePaymentMethod(id){
+ if(!confirm("Remove this payment method?"))return;
+ paymentMethods=paymentMethods.filter(x=>x.id!==id);
+ saveAll();
+ renderPaymentMethods();
 }
 
 // CHANGE DEMO LOGIN
@@ -953,6 +1184,10 @@ $("credentialsForm").addEventListener("submit",e=>{
 
 // INITIAL PAGE
 renderReviews();
+renderGallery();
+renderPaymentMethods();
+updateDeposit();
+
 </script>
 </body>
 </html>
