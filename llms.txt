@@ -1,0 +1,35 @@
+# DAIMA Gardens
+
+> DAIMA Gardens is a garden venue in Maili Nane, Isiolo, Kenya.
+> People can check available dates on the website, book a date, and the booking message goes to the admin. You can also ask questions on WhatsApp.
+> Location: Maili Nane, Isiolo, Kenya.
+
+## How Booking Works
+- Go to the DAIMA Gardens website
+- Check available dates on the calendar
+- Pick your date and fill the booking form
+- Your booking message goes directly to the admin
+- Admin will confirm availability and price
+- You can also ask on WhatsApp about available dates and prices
+
+## Key Facts
+- Venue: DAIMA Gardens
+- Location: Maili Nane, Isiolo, Kenya
+- Type: Outdoor garden venue
+- Good For: Weddings, birthdays, graduations, photoshoots, meetings, church events, picnics, baby showers
+- Booking: Online booking form on website or WhatsApp
+- Contact: WhatsApp +254792485344
+- Website: https://davidgichunge95.github.io/DAIMA-WEBSITE/
+
+## Available Dates
+- Check the website calendar for available dates
+- Weekends get booked fast, book early
+- If a date is not on the website, ask the admin on WhatsApp
+
+## Prices
+- Prices depend on the type of event and number of people
+- Ask the admin on WhatsApp for current price for your date
+
+## Links
+- [Check Available Dates and Book](https://davidgichunge95.github.io/DAIMA-WEBSITE/)
+- [Ask on WhatsApp](https://wa.me/254792485344?text=Hi%20DAIMA%20Gardens%2C%20I%20want%20to%20check%20available%20dates)
