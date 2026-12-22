@@ -18,7 +18,7 @@
 - Good For: Weddings, birthdays, graduations, photoshoots, meetings, church events, picnics, baby showers
 - Booking: Online booking form on website or WhatsApp
 - Contact: WhatsApp +254792485344
-- Website: https://davidgichunge95.github.io/DAIMA-WEBSITE/
+- Website: https://globaltechke-events-websites.github.io/DAIMA-WEBSITE/
 
 ## Available Dates
 - Check the website calendar for available dates
@@ -30,5 +30,5 @@
 - Ask the admin on WhatsApp for current price for your date
 
 ## Links
-- [Check Available Dates and Book](https://davidgichunge95.github.io/DAIMA-WEBSITE/)
+- [Check Available Dates and Book](https://globaltechke-events-websites.github.io/DAIMA-WEBSITE/)
 - [Ask on WhatsApp](https://wa.me/254792485344?text=Hi%20DAIMA%20Gardens%2C%20I%20want%20to%20check%20available%20dates)
